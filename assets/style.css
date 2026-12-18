@@ -1,0 +1,77 @@
+/* Organica Tattoo Lab — feuille de style unique (aucune police ni ressource externe) */
+:root{
+  --bg:#121416;--bg2:#1a1d20;--card:#1f2327;--line:#2e3439;
+  --ink:#ece6dd;--muted:#a59d93;--accent:#d9741a;--accent2:#c89d83;
+  --serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--accent2)}
+a:hover{color:#fff}
+img{max-width:100%;display:block}
+.wrap{width:min(1100px,92vw);margin:0 auto}
+
+/* en-tete */
+.top{position:sticky;top:0;z-index:10;background:rgba(18,20,22,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;min-height:64px;flex-wrap:wrap}
+.brand{font:600 19px/1 var(--serif);letter-spacing:.06em;color:var(--ink);text-decoration:none;margin-right:auto}
+.brand span{color:var(--accent)}
+.nav{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:999px;font-size:15px}
+.nav a:hover,.nav a[aria-current="page"]{color:var(--ink);background:var(--card)}
+.nav .lang{border:1px solid var(--line);font-weight:600;color:var(--ink)}
+
+/* accroche */
+.hero{position:relative;overflow:hidden;padding:clamp(70px,12vw,150px) 0 clamp(60px,9vw,110px);border-bottom:1px solid var(--line);
+  background:radial-gradient(ellipse at 80% 10%,rgba(217,116,26,.20),transparent 55%),radial-gradient(ellipse at 10% 90%,rgba(200,157,131,.13),transparent 50%),var(--bg)}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:repeating-radial-gradient(circle at 85% 20%,transparent 0 38px,rgba(236,230,221,.035) 39px 40px)}
+.kicker{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent2);margin:0 0 14px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.15;margin:0 0 .5em}
+h1{font-size:clamp(40px,7vw,78px);letter-spacing:.01em}
+h1 em{font-style:italic;color:var(--accent)}
+h2{font-size:clamp(28px,4vw,40px)}
+h3{font-size:22px}
+.lead{font-size:clamp(18px,2.2vw,21px);color:var(--muted);max-width:640px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:13px 22px;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600}
+.btn:hover{background:#ee8a2e;color:#fff}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--accent2)}
+.btn[aria-disabled="true"]{background:var(--card);color:var(--muted);cursor:default;border:1px dashed var(--line)}
+
+/* sections */
+section{padding:clamp(56px,8vw,96px) 0;border-bottom:1px solid var(--line)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(24px,4vw,56px);align-items:start}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card p{margin:.3em 0 0;color:var(--muted)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.ph{aspect-ratio:4/5;border-radius:14px;border:1px dashed #4a4f55;background:linear-gradient(145deg,#1d2125,#16191c);display:grid;place-items:center;color:#6f7378;font-size:14px;text-align:center;padding:10px}
+.todo{background:rgba(217,116,26,.14);border:1px dashed var(--accent);color:#f3c89f;border-radius:6px;padding:1px 6px;font-size:.92em}
+dl.info{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;margin:0}
+dl.info dt{color:var(--muted)}
+dl.info dd{margin:0}
+.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,64px);align-items:center}
+.app img{width:min(220px,50vw);border-radius:28%;box-shadow:0 20px 60px rgba(217,116,26,.25)}
+@media (max-width:700px){.app{grid-template-columns:1fr}}
+ul.ticks{list-style:none;padding:0;margin:0}
+ul.ticks li{padding:10px 0 10px 30px;border-bottom:1px solid var(--line);position:relative}
+ul.ticks li::before{content:"";position:absolute;left:4px;top:19px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+
+/* pages de texte (confidentialite, credits, mentions) */
+.doc{padding:clamp(40px,7vw,80px) 0}
+.doc .wrap{max-width:780px}
+.doc h2{font-size:26px;margin-top:1.8em}
+.doc p,.doc li{color:#d8d1c7}
+.doc .date{color:var(--muted);font-size:15px}
+.note{background:var(--card);border-left:3px solid var(--accent);padding:14px 18px;border-radius:0 12px 12px 0;color:var(--muted);font-size:15px}
+
+/* pied de page */
+footer{padding:36px 0 46px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;gap:14px 24px;flex-wrap:wrap;align-items:center}
+footer a{color:var(--muted)}
+footer .sp{margin-right:auto}
+.gallery img.shot{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;background:var(--card)}
+@media (max-width:520px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
